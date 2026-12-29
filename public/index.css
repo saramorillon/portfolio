@@ -2,13 +2,14 @@
   --palette-white: #fcfdff;
   --palette-black: #303030;
   --palette-primary: crimson;
-  --palette-secondary: dodgerblue;
+  --palette-secondary: #0b66c3;
   --palette-light: #fcfdff;
   --palette-dark: #303030;
   --palette-grey: #e8e9eb;
 }
 
 html[data-theme="dark"] {
+  --palette-secondary: dodgerblue;
   --palette-light: #202020;
   --palette-dark: #e8e9eb;
   --palette-grey: #2d2d2d;
@@ -183,8 +184,22 @@ html[data-theme="dark"] #about {
   color: var(--palette-primary);
 }
 
-#about .badges {
-  justify-content: center;
+#about .container {
+  max-width: 45rem;
+}
+
+#about .catchphrase,
+#about .conditions {
+  text-align: center;
+}
+
+#about .catchphrase {
+  font-size: 1.25rem;
+  margin: 0 0 2rem 0;
+}
+
+#about .conditions {
+  margin-top: 2rem;
 }
 
 #about .buttons {
@@ -265,7 +280,7 @@ html[data-theme="dark"] #about {
 }
 
 #experience .job span {
-  color: var(--palette-secondary);
+  opacity: 0.7;
 }
 
 #experience .job p {
