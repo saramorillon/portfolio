@@ -1,24 +1,25 @@
-const anchors = document.querySelectorAll('a[href^="#"]');
+const main = document.querySelector("main");
+const anchors = [...document.querySelectorAll('a[href^="#"]')];
 
 function getTarget(anchor) {
 	return document.querySelector(anchor.getAttribute("href"));
 }
 
-function updateActiveAnchor() {
-	const active = document.querySelector("a.active");
-	if (active) {
-		active.classList.remove("active");
+function findCurrentAnchor() {
+	const isAtBottom = main.scrollTop + main.clientHeight >= main.scrollHeight - 1;
+	if (isAtBottom) {
+		return anchors.at(-1);
 	}
 
+	const { top, height } = main.getBoundingClientRect();
+	const readingLine = top + height / 3;
+	return anchors.findLast((anchor) => getTarget(anchor).getBoundingClientRect().top <= readingLine);
+}
+
+function updateActiveAnchor() {
+	const current = findCurrentAnchor();
 	for (const anchor of anchors) {
-		const target = getTarget(anchor);
-		if (target) {
-			const rect = target.getBoundingClientRect();
-			if (Math.round(rect.y) >= 0) {
-				anchor.classList.add("active");
-				break;
-			}
-		}
+		anchor.classList.toggle("active", anchor === current);
 	}
 }
 
@@ -33,7 +34,7 @@ for (const anchor of anchors) {
 }
 
 let frame;
-document.querySelector("main").addEventListener("scroll", () => {
+main.addEventListener("scroll", () => {
 	if (frame !== undefined) {
 		cancelAnimationFrame(frame);
 	}
