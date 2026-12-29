@@ -14,22 +14,22 @@ html[data-theme="dark"] {
   --palette-grey: #2d2d2d;
 }
 
-html[data-theme="dark"] .github-light,
+html[data-theme="dark"] .light-only,
 html[data-theme="dark"] .moon {
   display: none;
 }
 
-html[data-theme="dark"] .github-dark,
+html[data-theme="dark"] .dark-only,
 html[data-theme="dark"] .sun {
   display: initial;
 }
 
-html:not([data-theme="dark"]) .github-light,
+html:not([data-theme="dark"]) .light-only,
 html:not([data-theme="dark"]) .moon {
   display: initial;
 }
 
-html:not([data-theme="dark"]) .github-dark,
+html:not([data-theme="dark"]) .dark-only,
 html:not([data-theme="dark"]) .sun {
   display: none;
 }
@@ -219,30 +219,76 @@ html[data-theme="dark"] #about {
   margin-top: auto;
 }
 
-#strategy .strategic-skill {
+#how-i-work .container {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 24rem), 1fr));
+  gap: 2rem;
+}
+
+#how-i-work .principle {
   display: flex;
-  gap: 1rem;
-  align-items: center;
-  margin: 2rem auto;
+  flex-direction: column;
+  background-color: var(--palette-light);
+  box-shadow: 0 0.5rem 1rem rgba(0, 0, 0, 0.15);
+  padding: 2rem;
 }
 
-#strategy .strategic-skill h4 {
-  opacity: 0.75;
-}
-
-#strategy .strategic-skill img {
+#how-i-work .principle img {
   height: 8rem;
+  max-width: 100%;
+  margin: 0 auto;
+}
+
+#how-i-work .principle h3 {
+  text-align: center;
+}
+
+@media (min-width: 80rem) {
+  #how-i-work .container {
+    grid-template-columns: repeat(4, 1fr);
+    gap: 1.5rem;
+    max-width: 90rem;
+  }
+
+  #how-i-work .principle {
+    padding: 1.5rem;
+  }
+}
+
+#experience .job {
+  margin-bottom: 2rem;
+}
+
+#experience .job h3 {
+  display: inline;
+  margin-right: 1rem;
+}
+
+#experience .job span {
+  color: var(--palette-secondary);
+}
+
+#experience .job p {
+  margin-top: 0.5rem;
 }
 
 #skills .skills {
-  margin: 3rem auto;
+  margin: 1rem 0;
   display: flex;
   flex-wrap: wrap;
   gap: 1rem;
 }
 
+#skills .skills:first-child {
+  margin-top: 3rem;
+}
+
+#skills .skills:last-child {
+  margin-bottom: 3rem;
+}
+
 #skills .skill {
-  background-color: var(--palette-light);
+  background-color: var(--palette-grey);
   box-shadow: 0 0.5rem 1rem rgba(0, 0, 0, 0.15);
   padding: 2rem;
   text-align: center;

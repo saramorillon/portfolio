@@ -1,7 +1,7 @@
 if (!localStorage.getItem("theme")) {
 	localStorage.setItem(
 		"theme",
-		window.matchMedia("(prefers-color-scheme: dark)") ? "dark" : "light",
+		window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light",
 	);
 }
 applyTheme();
