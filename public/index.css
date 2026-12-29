@@ -76,7 +76,7 @@ body {
   font-family: "Noto Sans", sans-serif;
   display: flex;
   flex-direction: column;
-  height: 100vh;
+  height: 100dvh;
 }
 
 header {
@@ -312,4 +312,49 @@ html[data-theme="dark"] #about {
 
 #skills .skill figure {
   margin: 0;
+}
+
+@media (max-width: 64rem) {
+  header {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  header nav {
+    flex-basis: 100%;
+    flex-wrap: wrap;
+    padding: 0 0 0.5rem 0;
+  }
+
+  #network,
+  #theme-toggle {
+    position: static;
+    margin: 1rem 1.5rem;
+  }
+}
+
+@media (max-width: 40rem) {
+  header nav {
+    column-gap: 0.75rem;
+    row-gap: 0;
+    font-size: 0.8rem;
+  }
+
+  header nav a {
+    text-transform: none;
+  }
+
+  .container {
+    padding: 3rem 1.5rem;
+  }
+
+  #about h1 {
+    font-size: 1.5rem;
+  }
+
+  #about .buttons {
+    flex-wrap: wrap;
+  }
 }
